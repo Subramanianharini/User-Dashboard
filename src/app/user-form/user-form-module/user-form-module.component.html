@@ -1,0 +1,61 @@
+<div class="modal">
+
+  <div class="modal-content">
+
+    <h3>Add New User</h3>
+
+    <form [formGroup]="userForm">
+
+     <div class="form-group">
+  <label for="name">Name</label>
+  <input
+    id="name"
+    name="name"
+    type="text"
+    placeholder="Enter Name"
+    autocomplete="name"
+    formControlName="name">
+</div>
+
+<div class="form-group">
+  <label for="email">Email</label>
+  <input
+    id="email"
+    name="email"
+    type="email"
+    placeholder="Enter Email"
+    autocomplete="email"
+    formControlName="email">
+</div>
+
+<div class="form-group">
+  <label for="role">Role</label>
+  <select
+    id="role"
+    name="role"
+    autocomplete="off"
+    formControlName="role">
+
+    <option value="">Select Role</option>
+    <option value="Admin">Admin</option>
+    <option value="Editor">Editor</option>
+    <option value="Viewer">Viewer</option>
+
+  </select>
+</div>
+
+      <div class="form-actions">
+        <button class="submit-btn" type="button" (click)="submit()">
+          Submit
+        </button>
+
+        <button class="cancel-btn" type="button" (click)="close.emit()">
+          Cancel
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

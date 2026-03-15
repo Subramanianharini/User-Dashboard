@@ -1,0 +1,41 @@
+<div class="container">
+
+  <h2 class="title">User Dashboard</h2>
+
+  <button class="add-btn" (click)="openForm()">+ Add User</button>
+
+  <table class="user-table">
+
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>
+          <span class="role" [ngClass]="user.role.toLowerCase()">
+            {{ user.role }}
+          </span>
+        </td>
+      </tr>
+    </tbody>
+
+  </table>
+
+  <div class="chart-container">
+    <h3>User Role Distribution</h3>
+    <canvas id="roleChart"></canvas>
+  </div>
+  <app-user-form-module
+    *ngIf="showForm"
+    (userAdded)="onUserAdded($event)"
+    (close)="showForm=false">
+  </app-user-form-module>
+
+</div>
